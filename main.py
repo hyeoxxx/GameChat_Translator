@@ -20,7 +20,8 @@ from translator import Translator, load_glossary
 from win32 import GlobalHotkey
 
 APP_NAME = "GameChat Translator"
-BASE_DIR = Path(__file__).resolve().parent
+# exe로 묶었을 때는 설정과 키를 exe 옆에 둔다.
+BASE_DIR = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
 KEY_PAGE = "https://modelstudio.console.alibabacloud.com/ap-southeast-1/settings/api-key"
 DEFAULT_CONFIG = {
     "hotkey": "ctrl+alt+t",

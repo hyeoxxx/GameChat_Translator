@@ -9,11 +9,19 @@
 
 ## 쓰는 법
 
-run.bat로 실행하시고 첫 실행 시 API 키 넣으라고 나오니 하단 확인하셔서 발급받고 넣으세요.
+실행 방법은 두 가지입니다.
+
+- exe : [Releases](https://github.com/hyeoxxx/GameChat_Translator/releases)에서 GameChatTranslator.zip 받아서 압축 풀고 GameChatTranslator.exe 실행. 파이썬 없어도 됩니다.
+- 소스 : 파이썬 3.11 이상 설치하고 run.bat 실행. 처음엔 의존성 체크하느라 좀 걸립니다
+
+첫 실행 시 API 키 넣으라고 나오니 하단 확인하셔서 발급받고 넣으세요.
 
 - Ctrl+Alt+T : 한국어로 치고 엔터 누르면 영어로 바꿔서 복사. 채팅창에 Ctrl+V 해서 사용하세요
 - Ctrl+Alt+C : 화면 멈추면 번역할 부분 드래그.
 - Esc : 취소
+
+## 쓰는 법 2
+- 트레이에 아이콘 생기는데 우클릭하면 여러가지 확인가능
 
 내 채팅 번역
 
