@@ -1,0 +1,14 @@
+# API 키
+api_key.txt
+qwen_api_key.txt
+
+# 사용 금액 기록
+usage.json
+usage*.tmp
+
+# 게임 스크린샷
+화면 캡처*.png
+
+# 파이썬
+.venv/
+__pycache__/

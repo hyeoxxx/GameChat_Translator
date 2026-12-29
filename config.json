@@ -1,0 +1,14 @@
+{
+  "hotkey": "ctrl+alt+t",
+  "capture_hotkey": "ctrl+alt+c",
+  "daily_limit_usd": 0.1,
+  "model": "qwen3.8-flash",
+  "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+  "last_region": [
+    "Dell S2417DG",
+    8,
+    928,
+    510,
+    152
+  ]
+}
