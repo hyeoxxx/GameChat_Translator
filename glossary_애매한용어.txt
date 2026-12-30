@@ -1,0 +1,112 @@
+# glossary.txt에 아직 넣지 않은 용어. 이 파일은 프로그램이 읽지 않습니다.
+# 맞다고 확인되면 그 줄을 glossary.txt로 옮기면 됩니다.
+
+
+######## 1. 거의 맞아 보이는데 출처를 못 찾은 것 (그대로 옮기면 됨) ########
+
+# 보스
+하드 스우, 하스우 = Hard Lotus
+하드 데미안, 하데미 = Hard Damien
+하드 루시드, 하루시 = Hard Lucid
+하드 윌, 하윌 = Hard Will
+하드 힐라 = Hard Hilla
+익스트림 스우 = Extreme Lotus, XLotus
+익스트림 세렌 = Extreme Seren, XSeren
+익스트림 칼로스 = Extreme Kalos, XKalos
+바인드 = bind
+극딜 = burst
+주보 = weekly boss
+
+# 직업 (렌, 카인, 아크, 라라, 제로는 위키에서 확인됨. 짧은 말이라 다른 뜻과 겹칠까봐 뺌)
+불독 = Arch Mage (Fire, Poison), F/P
+소마 = Dawn Warrior, DW
+스커 = Thunder Breaker, TB
+윈브 = Wind Archer, WA
+패파 = Pathfinder, PF
+렌 = Ren
+카인 = Kain
+아크 = Ark
+라라 = Lara
+제로 = Zero
+린 = Lynn
+하야토 = Hayato
+칸나 = Kanna
+레프 = Flora
+
+# 스킬
+홀심 = Holy Symbol
+쓸만한 홀리 심볼, 쓸홀심 = Decent Holy Symbol
+리레 = Ring of Restraint, RoR
+에르다 샤워 = Erda Shower
+에르다 파운틴 = Erda Fountain
+크레스트 오브 더 솔라 = Solar Crest
+솔 야누스 = Sol Janus
+소울 컨트랙트 = Terms and Conditions
+
+# 장비 / 강화
+컴플리트 언더컨트롤 = Total Control
+근원의 속삭임 = Whisper of the Source
+앱솔 = AbsoLab
+데스티니 무기 = Destiny Weapon
+제네시스 해방 = Genesis liberation, liberation
+영환불 = Eternal Rebirth Flame
+주흔 = Spell Trace
+크뎀 = crit damage
+최종뎀 = final damage, FD
+
+# 콘텐츠 / 채팅
+경매장 = Auction House, AH
+채광 = Mining
+약초채집 = Herbalism
+장비제작 = Smithing
+장신구제작 = Accessory Crafting
+폴로 = Pollo
+프리토 = Fritto
+에스페시아 = Especia
+일퀘 = dailies
+주간퀘 = weeklies
+채변 = cc
+튕김 = dc
+
+
+######## 2. 뜻이나 후보가 여러 개라 골라야 하는 것 ########
+
+# 버스 / 쩔       -> carry(해주는 쪽), leech(받는 쪽), bus
+# 먹자            -> carry, loot carry (GMS에 딱 맞는 말을 못 찾음)
+# 격수            -> attacker, DPS
+# 분배            -> split
+# 트라이          -> attempt, prog
+# 파티 구함       -> LFP, LFG
+# 파티원 구함     -> LFM, R>
+# 재획            -> farming, WAP session
+# 자리 / 사냥터   -> map, spot
+# 스틸            -> ks (아이템 훔치기와 겹침)
+# 득템            -> nice drop, got a drop
+# 현질            -> spending, whaling, swipe
+# 무릉            -> Dojo(무릉도장), Mu Lung(마을)
+# 카루타          -> CRA (보스인지 장비인지)
+# 칠흑 / 여명     -> pitched / dawn (장비 세트일 때만)
+# 터짐, 펑        -> boom (장비 파괴일 때만)
+# 노작            -> clean
+# 코디            -> outfit, NX
+# 로얄            -> Royal Style, PSSB (GMS에는 다른 상품)
+# 자석펫          -> vac pet, pet vac
+# 본섭, 일반섭    -> Interactive, reg (테섭 반대말로도 씀)
+# 버닝            -> Burning Field(사냥터), burning event(이벤트)
+# 헤이스트        -> Haste(스킬), Hasty Hunting(이벤트)
+# 귓 / 친추       -> whisper, pm / add me, fr
+# 스데미 / 루윌   -> Lomien / Luwill (영어 쪽 말은 확인, 한국어 줄임말은 못 찾음)
+# 대적자          -> First Adversary(보스), Adversary(스토리)
+# 불꽃늑대        -> Inferno Wolf, Flame Wolf (출처끼리 다름)
+
+
+######## 3. 안 넣는 게 나아 보이는 것 ########
+
+# 템, 룬, 무적, 보조, 영웅, 데몬, 신수, 사도, 요새, 전분, 도어, 제네, 숍, 섀도, 하힐
+#   -> 평소 쓰는 말이나 다른 말과 겹쳐서 오히려 틀릴 수 있음
+# 감사, 축하, 잠시만, 천만에요
+#   -> 출처는 있지만 넣으면 정중하게 쓴 말도 ty, gz, brb로 바뀜 (ㄱㅅ, ㅊㅋ, ㅊㅁ만 넣음)
+# 히어로, 비숍, 팔라딘, 팬텀, 홀리 심볼, 샤프 아이즈, 올스탯, 레어/에픽/유니크 등
+#   -> 그대로 읽어도 맞게 번역됨. 화면 번역 요금을 줄이려고 뺌
+# 하보크
+#   -> 아직 GMS에 안 나와서 정식 이름을 모름

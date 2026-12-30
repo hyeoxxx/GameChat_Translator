@@ -3,7 +3,8 @@ chcp 65001 >nul
 cd /d "%~dp0"
 set "VENV_PY=.venv\Scripts\python.exe"
 
-if not exist ".venv\installed.txt" goto :setup
+rem requirements.txt가 바뀌었으면 다시 설치한다.
+fc requirements.txt ".venv\installed.txt" >nul 2>&1 || goto :setup
 "%VENV_PY%" -c "" >nul 2>&1 && goto :run
 
 :setup
@@ -18,7 +19,7 @@ echo 처음 실행이라 준비 중이에요. 1~2분 걸릴 수 있어요...
 
 :install
 "%VENV_PY%" -m pip install --disable-pip-version-check -r requirements.txt || goto :error
-echo ok> ".venv\installed.txt"
+copy /y requirements.txt ".venv\installed.txt" >nul
 
 :run
 start "" ".venv\Scripts\pythonw.exe" main.py

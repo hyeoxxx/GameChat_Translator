@@ -9,6 +9,7 @@ from pathlib import Path
 import openai
 
 from budget import BudgetError, DailyBudget
+from screen_terms import read_screen, terms_on_screen
 
 # 100만 토큰당 달러 (입력, 출력). 싱가포르 리전, 2026-12-28 기준
 # https://www.alibabacloud.com/help/en/model-studio/model-pricing
@@ -89,6 +90,20 @@ def load_glossary(path: Path) -> str:
     return "\n".join(line for line in lines if line and not line.startswith("#"))
 
 
+def terms_in(glossary: str, korean: str) -> str:
+    """문장에 나온 용어만 고른다. 사전이 길어져도 채팅 번역 요금이 늘지 않는다."""
+
+    def squash(text: str) -> str:
+        return "".join(text.split()).lower()
+
+    sentence = squash(korean)
+    return "\n".join(
+        line
+        for line in glossary.splitlines()
+        if any(term and term in sentence for term in squash(line.split("=")[0]).split(","))
+    )
+
+
 def clean_for_chat(text: str) -> str:
     return " ".join(text.translate(PLAIN_CHARS).split())
 
@@ -136,8 +151,7 @@ class Translator:
     ) -> None:
         self._model = model
         self._base_url = base_url
-        self._chat_prompt = CHAT_PROMPT.format(glossary=glossary or "(none)")
-        self._image_prompt = IMAGE_PROMPT.format(glossary=glossary or "(none)")
+        self._glossary = glossary
         self._key_path = key_path
         self._budget = budget
         self._busy = threading.Lock()
@@ -150,9 +164,8 @@ class Translator:
 
     def translate_chat(self, korean: str) -> str:
         """한국어 채팅 -> 영어 한 줄"""
-        text, truncated = self._ask(
-            self._chat_prompt, korean, max_text_tokens(korean), CHAT_MAX_OUTPUT
-        )
+        prompt = CHAT_PROMPT.format(glossary=terms_in(self._glossary, korean) or "(none)")
+        text, truncated = self._ask(prompt, korean, max_text_tokens(korean), CHAT_MAX_OUTPUT)
         if truncated:
             raise TranslationError("문장이 너무 길어요. 나눠서 시도해 주세요")
         return clean_for_chat(text)
@@ -162,13 +175,22 @@ class Translator:
         encoded = base64.b64encode(capture.data).decode("ascii")
         url = f"data:{capture.mime};base64,{encoded}"
         text, truncated = self._ask(
-            self._image_prompt,
+            IMAGE_PROMPT.format(glossary=self._terms_for(capture) or "(none)"),
             [{"type": "image_url", "image_url": {"url": url}}],
             max_image_tokens(capture.width, capture.height),
             IMAGE_MAX_OUTPUT,
         )
         text = re.sub(r"\n{2,}", "\n", text)
         return f"{text}\n(글이 너무 길어서 뒷부분이 잘렸어요)" if truncated else text
+
+    def _terms_for(self, capture: Capture) -> str:
+        try:
+            screen_text = read_screen(capture.data)
+        except Exception:  # OCR은 요금을 아끼는 용도일 뿐이라, 안 되는 PC에서도 번역은 계속한다
+            screen_text = ""
+        if not screen_text.strip():
+            return self._glossary
+        return terms_on_screen(self._glossary, screen_text)
 
     def _ask(
         self, system: str, content, max_content_tokens: int, max_output: int

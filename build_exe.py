@@ -5,6 +5,7 @@
 """
 
 import json
+import re
 import shutil
 import sys
 from importlib.metadata import distribution
@@ -54,7 +55,7 @@ def bundled_packages() -> list[str]:
     queue = [Requirement(line).name for line in lines if line.strip()]
     found: list[str] = []
     while queue:
-        name = queue.pop().lower().replace("_", "-")
+        name = re.sub(r"[-_.]+", "-", queue.pop()).lower()
         if name in found:
             continue
         found.append(name)
@@ -95,6 +96,7 @@ def build() -> None:
             "--noconfirm",
             "--clean",
             "--log-level=WARN",
+            "--collect-submodules=winrt",  # 화면 글자 인식(screen_terms.py)
             f"--icon={BUILD / 'icon.ico'}",
             f"--specpath={BUILD}",
             f"--workpath={BUILD}",
