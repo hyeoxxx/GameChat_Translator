@@ -79,6 +79,15 @@ https://modelstudio.console.alibabacloud.com/ap-southeast-1/settings/api-key
 - 설정 바꿨으면 껐다키세요
 - 게임 메모리 건드리거나 후킹하거나 하는건 없습니다만 그래도 사용은 본인책임입니다.
 
+## 용어 제보 받아요
+
+번역이 이상한 게임 용어 있으면 알려주세요. glossary.txt에 넣겠습니다.
+
+- 깃허브 잘 모르시면 : [여기](https://github.com/hyeoxxx/GameChat_Translator/issues/new?template=glossary.yml)에 `스우 = Lotus` 이런 식으로 적어주세요 (깃허브 계정 필요)
+- PR 하실 분 : [glossary.txt](https://github.com/hyeoxxx/GameChat_Translator/edit/main/glossary.txt) 고쳐서 보내주세요
+
+GMS에서 실제로 쓰는 용어로 부탁드려요.
+
 ## 라이선스
 
 Copyright (C) 2026 hyeoxxx

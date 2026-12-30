@@ -1,0 +1,19 @@
+name: 용어 제보
+description: 번역이 이상한 게임 용어나 빠진 용어를 알려주세요
+title: "[용어] "
+body:
+  - type: textarea
+    id: terms
+    attributes:
+      label: 추가하거나 고칠 용어
+      description: 한 줄에 하나씩 "한국어 = GMS에서 쓰는 영어"로 적어주세요. 같은 뜻이 여러 개면 쉼표로 이어 쓰면 됩니다.
+      placeholder: |
+        스우 = Lotus
+        검은 마법사, 검마 = Black Mage
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: 참고할 내용
+      description: 어디서 쓰는 말인지, 지금은 어떻게 번역되는지 등. 없으면 비워두세요. 스크린샷을 올릴 때는 다른 사람 닉네임을 가려주세요.
