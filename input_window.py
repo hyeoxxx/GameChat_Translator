@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QFrame, QLabel, QLineEdit, QVBoxLayout, QWidget
 import win32
 from background import BackgroundCall
 
-HINT = "Enter 번역 · Esc 닫기"
+HINT = "Enter: 번역 / Esc: 닫기"
 RESULT_VISIBLE_MS = 5000
 
 STYLE = """
@@ -47,7 +47,7 @@ class InputWindow(QWidget):
         self._call.finished.connect(self._on_finished)
         self._previous_window: int | None = None
 
-        self.input = QLineEdit(placeholderText="하고 싶은 말을 한국어로 입력하세요")
+        self.input = QLineEdit(placeholderText="한국어 입력")
         self.input.returnPressed.connect(self._submit)
         self.status = QLabel(HINT)
         self.status.setTextFormat(Qt.TextFormat.PlainText)
@@ -113,7 +113,7 @@ class InputWindow(QWidget):
             self._set_status(error, "error")
             return
         QGuiApplication.clipboard().setText(result)
-        self._set_status(f"{result}\n복사했어요! 채팅창에 Ctrl+V 하세요", "done")
+        self._set_status(f"{result}\n복사됨 (Ctrl+V)", "done")
         self._return_focus()
         self._hide_timer.start()
 

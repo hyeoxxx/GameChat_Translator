@@ -33,7 +33,7 @@ class BackgroundCall(QObject):
         except TranslationError as e:
             result, error = "", str(e)
         except Exception as e:  # 스레드가 조용히 죽어 '번역 중'에 멈추는 것을 막는다
-            result, error = "", f"예상하지 못한 오류: {e}"
+            result, error = "", f"오류: {e}"
         self._raw.emit(call_id, result, error)
 
     def _on_raw(self, call_id: int, result: str, error: str) -> None:

@@ -48,7 +48,7 @@ only wrapped to fit the box, and keep separate messages or items on separate lin
 - Understand player slang and abbreviations by what they mean in the game. Use the glossary \
 for names and terms. Leave character names and numbers as they are.
 - Reply with the Korean translation only, as plain text: no notes, no original text.
-- If there is no readable text, reply exactly: 번역할 글자를 찾지 못했어요
+- If there is no readable text, reply exactly: 번역할 글자 없음
 
 Glossary (Korean = English):
 {glossary}
@@ -122,19 +122,19 @@ def describe_error(e: openai.APIStatusError, model: str) -> str:
     """https://www.alibabacloud.com/help/en/model-studio/error-code"""
     code = str(e.code or "").replace("_", "").lower()
     if "freetieronly" in code:
-        return "무료 제공량을 다 썼어요 (Free Quota Only가 켜져 있어 과금 없이 멈췄어요)"
+        return "무료 제공량 소진 (Free Quota Only 켜짐)"
     if "budgetlimit" in code:
-        return "알리바바에 설정한 월 예산에 도달했어요"
+        return "알리바바 월 예산 초과"
     if "arrear" in code:
-        return "알리바바 계정에 미납 요금이 있어요"
+        return "알리바바 계정 요금 미납"
     if "datainspection" in code:
-        return "내용 검사에 걸려 번역이 거절됐어요"
+        return "내용 검사에서 차단됨"
     if e.status_code == 401:
-        return "API 키가 맞지 않아요. 트레이 아이콘 우클릭 → API 키 입력"
+        return "API 키 오류 (트레이 우클릭 > 설정)"
     if e.status_code == 404:
-        return f"모델을 찾을 수 없어요: {model}"
+        return f"없는 모델: {model}"
     if e.status_code == 429:
-        return "요청이 너무 많아요. 잠시 후 다시 시도해 주세요"
+        return "요청이 너무 많음. 잠시 후 재시도"
     return f"API 오류 ({e.status_code}, {e.code}): {e.message}"
 
 
@@ -147,11 +147,18 @@ def surely_not_billed(e: openai.APIError) -> bool:
 
 class Translator:
     def __init__(
-        self, model: str, base_url: str, glossary: str, key_path: Path, budget: DailyBudget
+        self,
+        model: str,
+        base_url: str,
+        glossary: str,
+        key_path: Path,
+        budget: DailyBudget,
+        ocr_filter: bool = True,
     ) -> None:
         self._model = model
         self._base_url = base_url
         self._glossary = glossary
+        self.ocr_filter = ocr_filter  # 끄면 화면 번역에 용어집 전체를 보낸다
         self._key_path = key_path
         self._budget = budget
         self._busy = threading.Lock()
@@ -162,12 +169,15 @@ class Translator:
     def save_key(self, key: str) -> None:
         self._key_path.write_text(key.strip(), encoding="utf-8")
 
+    def set_glossary(self, glossary: str) -> None:
+        self._glossary = glossary
+
     def translate_chat(self, korean: str) -> str:
         """한국어 채팅 -> 영어 한 줄"""
         prompt = CHAT_PROMPT.format(glossary=terms_in(self._glossary, korean) or "(none)")
         text, truncated = self._ask(prompt, korean, max_text_tokens(korean), CHAT_MAX_OUTPUT)
         if truncated:
-            raise TranslationError("문장이 너무 길어요. 나눠서 시도해 주세요")
+            raise TranslationError("문장이 너무 김")
         return clean_for_chat(text)
 
     def translate_image(self, capture: Capture) -> str:
@@ -181,9 +191,11 @@ class Translator:
             IMAGE_MAX_OUTPUT,
         )
         text = re.sub(r"\n{2,}", "\n", text)
-        return f"{text}\n(글이 너무 길어서 뒷부분이 잘렸어요)" if truncated else text
+        return f"{text}\n(길어서 뒷부분 잘림)" if truncated else text
 
     def _terms_for(self, capture: Capture) -> str:
+        if not self.ocr_filter:
+            return self._glossary
         try:
             screen_text = read_screen(capture.data)
         except Exception:  # OCR은 요금을 아끼는 용도일 뿐이라, 안 되는 PC에서도 번역은 계속한다
@@ -198,11 +210,11 @@ class Translator:
         """(답변, 길이 제한으로 잘렸는지)를 돌려준다. 모든 API 호출은 이 함수를 거친다."""
         key = self._read_key()
         if not key:
-            raise TranslationError("API 키가 필요해요. 트레이 아이콘 우클릭 → API 키 입력")
+            raise TranslationError("API 키 없음 (트레이 우클릭 > 설정)")
         if self._model not in PRICES:
-            raise TranslationError(f"요금을 모르는 모델이라 요청을 막았어요: {self._model}")
+            raise TranslationError(f"요금 정보가 없는 모델: {self._model}")
         if not self._busy.acquire(blocking=False):
-            raise TranslationError("앞 번역이 아직 진행 중이에요")
+            raise TranslationError("이전 번역 진행 중")
         try:
             # 출력은 max_completion_tokens를 최대 10토큰까지 넘을 수 있다.
             max_cost = self._cost(max_text_tokens(system) + max_content_tokens, max_output + 10)
@@ -221,16 +233,16 @@ class Translator:
         except openai.APIStatusError as e:
             raise TranslationError(describe_error(e, self._model)) from e
         except openai.APITimeoutError as e:
-            raise TranslationError("응답이 너무 오래 걸려요. 다시 시도해 주세요") from e
+            raise TranslationError("응답 시간 초과") from e
         except openai.APIConnectionError as e:
-            raise TranslationError("인터넷 연결을 확인해 주세요") from e
+            raise TranslationError("서버 연결 실패") from e
         finally:
             self._busy.release()
 
         choice = response.choices[0]
         text = (choice.message.content or "").strip()
         if not text:
-            raise TranslationError("번역 결과가 비어 있어요. 다시 시도해 주세요")
+            raise TranslationError("번역 결과 없음")
         return text, choice.finish_reason == "length"
 
     def _cost(self, input_tokens: int, output_tokens: int) -> float:

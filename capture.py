@@ -128,9 +128,9 @@ class RegionSelector(QWidget):
             painter.setPen(QPen(ORANGE, 2))
             painter.drawRect(self._rect)
 
-        hint = "번역할 부분을 드래그하세요 · Esc 취소"
+        hint = "드래그: 영역 선택 / Esc: 취소"
         if self._last:
-            hint = "번역할 부분을 드래그하세요 · Enter 지난 영역 · Esc 취소"
+            hint = "드래그: 영역 선택 / Enter: 지난 영역 / Esc: 취소"
         font = QFont("Malgun Gothic")
         font.setPixelSize(16)
         painter.setFont(font)

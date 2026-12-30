@@ -26,13 +26,13 @@ APP_DIR = ROOT / "dist" / NAME
 GUIDE = f"""\
 GameChat Translator
 
-1. 압축을 푼 뒤 {NAME}.exe를 실행하세요. (압축 파일 안에서 바로 실행하면 안 돼요)
-2. "Windows의 PC 보호" 창이 뜨면 추가 정보 -> 실행을 누르세요. 서명이 없는 프로그램이라 뜨는 창이에요.
-3. API 키를 넣으세요. 발급 방법과 사용법은 아래 주소에 있어요.
+1. 압축을 푼 뒤 {NAME}.exe 실행 (압축 파일 안에서 바로 실행하면 안 됨)
+2. "Windows의 PC 보호" 창이 뜨면 추가 정보 -> 실행 (서명이 없어서 뜨는 창)
+3. API 키 입력. 발급 방법과 사용법은 아래 주소 참고
    {REPO}
 
-- API 키는 이 폴더의 qwen_api_key.txt에 암호화 없이 저장돼요. 폴더를 남에게 줄 때는 꼭 빼세요.
-- 설정은 config.json, 게임 용어는 glossary.txt에서 바꾸고 다시 켜면 돼요.
+- API 키는 이 폴더의 qwen_api_key.txt에 암호화 없이 저장됨. 폴더 공유할 때 꼭 뺄 것
+- 하루 한도, 핫키, API 키, 게임 용어는 트레이 아이콘 우클릭 -> 설정에서 변경
 
 라이선스: GPL-3.0 (LICENSE 파일), Copyright (C) 2026 hyeoxxx
 소스 코드: {REPO}

@@ -38,6 +38,19 @@ def parse_hotkey(text: str) -> tuple[int, int]:
     raise ValueError(f"알 수 없는 키: {key or '(없음)'}")
 
 
+def key_name(virtual_key: int) -> str:
+    """parse_hotkey가 읽을 수 있는 키 이름. 핫키로 못 쓰는 키는 빈 문자열."""
+    for name, code in NAMED_KEYS.items():
+        if code == virtual_key:
+            return name
+    char = chr(virtual_key)
+    return char.lower() if char in "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" else ""
+
+
+def is_function_key(name: str) -> bool:
+    return len(name) > 1 and name[0] == "f" and name[1:].isdigit()
+
+
 def foreground_window() -> int | None:
     return user32.GetForegroundWindow()
 
@@ -68,14 +81,22 @@ class GlobalHotkey(QObject):
 
     def __init__(self, app, hotkey_id: int, hotkey: str) -> None:
         super().__init__()
-        flags, key = parse_hotkey(hotkey)
-        if not user32.RegisterHotKey(None, hotkey_id, flags | MOD_NOREPEAT, key):
-            raise OSError(f"핫키 {hotkey}를 등록할 수 없어요 (이미 사용 중일 수 있어요)")
         self._app = app
         self._id = hotkey_id
+        self.register(hotkey)
         self._filter = _HotkeyFilter(hotkey_id, self.pressed.emit)
         app.installNativeEventFilter(self._filter)
 
+    def register(self, hotkey: str) -> None:
+        flags, key = parse_hotkey(hotkey)
+        self.unregister()
+        if not user32.RegisterHotKey(None, self._id, flags | MOD_NOREPEAT, key):
+            raise OSError(f"핫키 등록 실패: {hotkey} (다른 프로그램에서 사용 중)")
+        self.text = hotkey
+
     def unregister(self) -> None:
-        self._app.removeNativeEventFilter(self._filter)
         user32.UnregisterHotKey(None, self._id)
+
+    def close(self) -> None:
+        self._app.removeNativeEventFilter(self._filter)
+        self.unregister()

@@ -38,8 +38,7 @@ class DailyBudget:
             # '>'로 비교하면 한도가 NaN일 때 통과하므로, 한도 안이라고 확인될 때만 허용한다.
             if not spent + max_cost <= self.limit_usd:
                 raise BudgetError(
-                    f"하루 한도에 도달해서 요청을 막았어요 "
-                    f"(오늘 ${spent:.4f} / 한도 ${self.limit_usd:.2f})"
+                    f"하루 한도 초과 (${spent:.4f} / ${self.limit_usd:.2f})"
                 )
             self._save(spent + max_cost)
             return Reservation(self._today(), max_cost)
@@ -64,8 +63,7 @@ class DailyBudget:
                 raise ValueError(spent)
         except (OSError, ValueError, KeyError, TypeError) as e:
             raise BudgetError(
-                f"사용 기록({self._path.name})을 읽을 수 없어서 요청을 막았어요. "
-                "파일을 지우면 0부터 다시 시작해요"
+                f"사용 기록 읽기 실패. {self._path.name} 삭제 시 초기화됨"
             ) from e
         return spent if day == self._today() else 0.0
 
@@ -78,4 +76,4 @@ class DailyBudget:
             )
             os.replace(temp, self._path)
         except OSError as e:
-            raise BudgetError("사용 기록을 저장할 수 없어서 요청을 막았어요") from e
+            raise BudgetError("사용 기록 저장 실패") from e
